@@ -11,7 +11,7 @@ import { ShareButtons } from "@/components/news/share-buttons";
 import type { RSSFeed, RSSItem } from "@/app/api/rss/route";
 import { 
   TrendingUp, Clock, Newspaper, Flame, Mail, Facebook, Twitter, Instagram, 
-  Trophy, Map, Globe2, Coins, Cpu, FileText, PlayCircle 
+  Trophy, Map, Globe2, Coins, Cpu, FileText, PlayCircle, LayoutGrid 
 } from "lucide-react";
 
 // --- COMPONENTE: STORIES ---
@@ -62,6 +62,7 @@ function Footer() {
               <li className="hover:text-primary cursor-pointer">Esportes</li>
               <li className="hover:text-primary cursor-pointer">Economia</li>
               <li className="hover:text-primary cursor-pointer">Tecnologia</li>
+              <li className="hover:text-primary cursor-pointer">Geral</li>
             </ul>
           </div>
           <div>
@@ -103,13 +104,8 @@ export default function Home() {
   const items = data?.items || [];
   const categories = data?.categories;
   
-  // --- CONFIGURAÇÃO DE QUANTIDADES ---
   const featuredItem = items[0];
-  
-  // 3 itens na lateral do plantão (índices 1, 2, 3)
   const secondaryItems = items.slice(1, 4); 
-  
-  // 6 itens na Sidebar "Mais Recentes" (índices 5, 6, 7, 8, 9, 10)
   const sidebarItems = items.slice(5, 11);
 
   if (error) return <div className="p-10 text-center">Erro ao carregar notícias.</div>;
@@ -131,7 +127,6 @@ export default function Home() {
                   <h2 className="font-serif text-xl font-bold">Plantão de Notícias</h2>
                 </div>
                 <div className="grid gap-6 lg:grid-cols-3">
-                  {/* Notícia Principal (2/3 da largura) */}
                   <div className="lg:col-span-2">
                     <NewsCard item={featuredItem} variant="featured" />
                     <div className="mt-4 px-1">
@@ -139,18 +134,17 @@ export default function Home() {
                     </div>
                   </div>
                   
-                  {/* Lista Lateral (1/3 da largura) - 3 NOTÍCIAS */}
                   <div className="flex flex-col gap-4">
                     {secondaryItems.map((item, i) => (
                       <div key={i} className="bg-card p-3 rounded-lg border border-border/50 group hover:bg-muted/50 transition-colors">
                         <a href={item.link} target="_blank" rel="noopener noreferrer" className="flex gap-3 mb-2">
-                           <div className="h-16 w-20 flex-shrink-0 overflow-hidden rounded">
-                             <img src={item.imageUrl || `https://picsum.photos/seed/${i+10}/150/150`} className="h-full w-full object-cover transition-transform group-hover:scale-110" alt="" />
-                           </div>
-                           <div className="flex flex-1 flex-col justify-center">
-                             <span className="text-[10px] font-bold text-primary uppercase tracking-tighter">{item.source || "Geral"}</span>
-                             <h3 className="text-xs font-bold line-clamp-2 text-foreground leading-tight">{item.title}</h3>
-                           </div>
+                            <div className="h-16 w-20 flex-shrink-0 overflow-hidden rounded">
+                              <img src={item.imageUrl || `https://picsum.photos/seed/${i+10}/150/150`} className="h-full w-full object-cover transition-transform group-hover:scale-110" alt="" />
+                            </div>
+                            <div className="flex flex-1 flex-col justify-center">
+                              <span className="text-[10px] font-bold text-primary uppercase tracking-tighter">{item.source || "Geral"}</span>
+                              <h3 className="text-xs font-bold line-clamp-2 text-foreground leading-tight">{item.title}</h3>
+                            </div>
                         </a>
                         <ShareButtons title={item.title} url={item.link} />
                       </div>
@@ -159,6 +153,8 @@ export default function Home() {
                 </div>
               </section>
             )}
+
+           
 
             {/* 2. SEÇÃO DE ESPORTES */}
             {categories?.esportes && (
@@ -171,7 +167,6 @@ export default function Home() {
                   <span className="text-xs font-bold uppercase text-muted-foreground tracking-widest">Cobertura completa</span>
                 </div>
                 
-                {/* Grid Principal Esportes */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                   {categories.esportes.slice(0, 4).map((item, i) => (
                     <div key={`sport-top-${i}`} className="flex flex-col">
@@ -180,7 +175,6 @@ export default function Home() {
                   ))}
                 </div>
 
-                {/* --- SEÇÃO SHORTS DE NOTÍCIAS --- */}
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                   {categories.esportes.slice(4, 10).map((item, i) => (
                     <div key={`sport-short-${i}`} className="flex flex-col h-full">
@@ -214,7 +208,18 @@ export default function Home() {
                 </div>
               </section>
             )}
-
+ {/* --- NOVA SEÇÃO: ÚLTIMAS NOTÍCIAS (GERAL) - ANTES DE ESPORTES --- */}
+            {(categories?.geral || items.length > 0) && (
+              <div className="mb-12">
+                <CategorySection 
+                  title="Últimas Notícias" 
+                  icon={LayoutGrid} 
+                  items={categories?.geral || items.slice(0, 4)} 
+                  color="#64748b" 
+                  variant="grid" 
+                />
+              </div>
+            )}
             {categories && (
               <div className="space-y-12">
                 <div className="grid gap-8 xl:grid-cols-2">
@@ -252,7 +257,6 @@ export default function Home() {
             )}
 
             <div className="mt-12 grid gap-6 lg:grid-cols-3">
-              {/* Coluna Esquerda: Destaques do Dia */}
               <div className="lg:col-span-2">
                 <div className="mb-4 flex items-center gap-2 border-b-2 border-primary pb-2 font-bold text-foreground">
                   <TrendingUp className="h-5 w-5 text-primary" />
@@ -270,7 +274,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Coluna Direita: Sidebar MAIS RECENTES (6 Itens) */}
               <aside>
                 <div className="bg-card p-5 rounded-xl border border-border shadow-sm sticky top-24">
                   <h2 className="mb-6 flex items-center gap-2 font-bold border-b border-border/50 pb-3 text-foreground uppercase text-sm tracking-widest">

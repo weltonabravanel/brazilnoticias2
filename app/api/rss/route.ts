@@ -35,11 +35,17 @@ const REVALIDATE_TIME = 120; // 2 minutos
 
 const RSS_FEEDS = {
   geral: [
+    { url: "https://portalleodias.com/feed/", source: "Portal Leo Dias" },
     { url: "https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News" },
     { url: "https://rss.uol.com.br/feed/noticias.xml", source: "UOL" },
     { url: "https://www.cnnbrasil.com.br/feed", source: "CNN Brasil" },
     { url: "https://g1.globo.com/rss/g1/", source: "G1" },
-    { url: "https://www.sbtnews.com.br/rss", source: "SBT News" }, // Adicionado
+    // --- Novos Feeds de Minas Gerais inseridos em GERAL ---
+    { url: "https://g1.globo.com/rss/g1/minas-gerais/", source: "G1 Minas Gerais" },
+    { url: "https://g1.globo.com/rss/g1/mg/triangulo-mineiro/", source: "G1 Triângulo" },
+    { url: "https://g1.globo.com/rss/g1/mg/sul-de-minas/", source: "G1 Sul de Minas" },
+    // ----------------------------------------------------
+    { url: "https://www.sbtnews.com.br/rss", source: "SBT News" },
     { url: "https://www.nexojornal.com.br/rss/", source: "Nexo" },
     { url: "https://www.cartacapital.com.br/feed/", source: "Carta Capital" },
     { url: "https://www.estadao.com.br/arc/outboundfeeds/rss/category/brasil/?outputType=xml", source: "Estadão" },
@@ -47,7 +53,7 @@ const RSS_FEEDS = {
   brasil: [
     { url: "https://news.google.com/rss/headlines/section/topic/POLITICS?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Brasil" },
     { url: "https://g1.globo.com/rss/g1/brasil/", source: "G1" },
-    { url: "https://www.sbtnews.com.br/rss", source: "SBT News" }, // Adicionado
+    { url: "https://www.sbtnews.com.br/rss", source: "SBT News" },
     { url: "https://feeds.folha.uol.com.br/poder/rss091.xml", source: "Folha" },
     { url: "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml", source: "Agência Brasil" },
     { url: "https://www.metropoles.com.br/feed", source: "Metrópoles" },
@@ -94,6 +100,8 @@ const RSS_FEEDS = {
     { url: "https://maquinadoesporte.com.br/feed/", source: "Máquina do Esporte" },
   ],
   entretenimento: [
+    { url: "https://portalleodias.com/category/famosos/feed/", source: "Leo Dias - Famosos" },
+    { url: "https://portalleodias.com/category/televisao/feed/", source: "Leo Dias - TV" },
     { url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Entretenimento" },
     { url: "https://g1.globo.com/rss/g1/pop-arte/", source: "G1" },
     { url: "https://feeds.folha.uol.com.br/ilustrada/rss091.xml", source: "Folha" },
@@ -122,7 +130,7 @@ const RSS_FEEDS = {
   ]
 };
 
-// --- Funções Auxiliares (Limpadores e Parsers) ---
+// --- Funções Auxiliares ---
 
 function cleanText(text: string): string {
   if (!text) return "";
@@ -147,13 +155,11 @@ function parseRSSXML(xml: string, source: string, section?: string): RSSItem[] {
 
   while ((match = itemRegex.exec(xml)) !== null) {
     const content = match[2];
-
     const title = cleanText(content.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
     let link = content.match(/<link[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/link>/i)?.[1] || 
                content.match(/href=["']([^"']+)["']/i)?.[1] || "";
     
     link = link.split('?')[0].trim();
-
     let description = cleanText(content.match(/<(description|summary)[^>]*>([\s\S]*?)<\/\1>/i)?.[2] || "");
     if (description.length > 200) description = description.substring(0, 197) + "...";
 
@@ -227,7 +233,7 @@ async function fetchCategoryFeeds(category: keyof typeof RSS_FEEDS): Promise<RSS
       return true;
     })
     .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime())
-    .slice(0, 40); 
+    .slice(0, 50); // Aumentado para 50 para comportar as novas fontes no Geral
 }
 
 // --- Route Handler Principal ---
@@ -246,7 +252,7 @@ export async function GET() {
       title: "Portal de Notícias Global",
       description: "Agregador de Notícias Multi-fontes",
       link: "/",
-      items: feedMap.geral,
+      items: feedMap.geral, // Notícias de MG aparecem aqui agora
       categories: {
         brasil: feedMap.brasil,
         mundo: feedMap.mundo,
