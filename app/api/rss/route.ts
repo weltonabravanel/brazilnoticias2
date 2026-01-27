@@ -24,53 +24,105 @@ export interface RSSFeed {
     tecnologia: RSSItem[];
     esportes: RSSItem[];
     entretenimento: RSSItem[];
+    games: RSSItem[];
+    saude: RSSItem[];
   };
   lastBuildDate?: string;
 }
 
-// --- Configurações ---
+// --- Configurações de Fontes Ampliadas ---
 const REVALIDATE_TIME = 120; // 2 minutos
 
 const RSS_FEEDS = {
   geral: [
+    { url: "https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News" },
     { url: "https://rss.uol.com.br/feed/noticias.xml", source: "UOL" },
     { url: "https://www.cnnbrasil.com.br/feed", source: "CNN Brasil" },
     { url: "https://g1.globo.com/rss/g1/", source: "G1" },
+    { url: "https://www.sbtnews.com.br/rss", source: "SBT News" }, // Adicionado
+    { url: "https://www.nexojornal.com.br/rss/", source: "Nexo" },
+    { url: "https://www.cartacapital.com.br/feed/", source: "Carta Capital" },
+    { url: "https://www.estadao.com.br/arc/outboundfeeds/rss/category/brasil/?outputType=xml", source: "Estadão" },
   ],
   brasil: [
+    { url: "https://news.google.com/rss/headlines/section/topic/POLITICS?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Brasil" },
     { url: "https://g1.globo.com/rss/g1/brasil/", source: "G1" },
+    { url: "https://www.sbtnews.com.br/rss", source: "SBT News" }, // Adicionado
     { url: "https://feeds.folha.uol.com.br/poder/rss091.xml", source: "Folha" },
     { url: "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml", source: "Agência Brasil" },
+    { url: "https://www.metropoles.com.br/feed", source: "Metrópoles" },
+    { url: "https://www.gazetadopovo.com.br/feed/rss/republica.xml", source: "Gazeta do Povo" },
+    { url: "https://portal.stf.jus.br/rss/noticias.xml", source: "STF" },
+    { url: "https://www.poder360.com.br/feed/", source: "Poder360" },
   ],
   mundo: [
+    { url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Mundo" },
     { url: "https://g1.globo.com/rss/g1/mundo/", source: "G1" },
     { url: "https://feeds.folha.uol.com.br/mundo/rss091.xml", source: "Folha" },
     { url: "https://feeds.bbci.co.uk/portuguese/rss.xml", source: "BBC Brasil" },
+    { url: "https://pt.euronews.com/rss?level=theme&name=news", source: "EuroNews" },
+    { url: "https://dw.com/br/not%C3%ADcias/s-7111/rss", source: "Deutsche Welle" },
+    { url: "https://www.rfi.fr/br/geral/rss", source: "RFI Brasil" },
   ],
   economia: [
+    { url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Economia" },
     { url: "https://g1.globo.com/rss/g1/economia/", source: "G1" },
     { url: "https://rss.uol.com.br/feed/economia.xml", source: "UOL" },
-    { url: "https://valorinveste.globo.com/rss/feed", source: "Valor Investe" },
+    { url: "https://www.infomoney.com.br/feed/", source: "InfoMoney" },
+    { url: "https://neofeed.com.br/feed/", source: "NeoFeed" },
+    { url: "https://valor.globo.com/rss/valor/", source: "Valor Econômico" },
+    { url: "https://investnews.com.br/feed/", source: "InvestNews" },
+    { url: "https://www.moneytimes.com.br/feed/", source: "Money Times" },
   ],
   tecnologia: [
+    { url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Tecnologia" },
     { url: "https://g1.globo.com/rss/g1/tecnologia/", source: "G1" },
     { url: "https://www.tecmundo.com.br/rss", source: "TecMundo" },
     { url: "https://tecnoblog.net/feed/", source: "Tecnoblog" },
+    { url: "https://gizmodo.uol.com.br/feed/", source: "Gizmodo" },
+    { url: "https://canaltech.com.br/rss/", source: "Canaltech" },
     { url: "https://olhardigital.com.br/feed/", source: "Olhar Digital" },
+    { url: "https://www.hardware.com.br/index.php/feed/", source: "Hardware.com.br" },
   ],
   esportes: [
+    { url: "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Esportes" },
     { url: "https://globoesporte.globo.com/rss.xml", source: "GE" },
     { url: "https://rss.uol.com.br/feed/esporte.xml", source: "UOL" },
-    { url: "https://jovempan.com.br/esportes/feed", source: "Jovem Pan" },
+    { url: "https://www.espn.com.br/rss/noticias", source: "ESPN" },
+    { url: "https://www.gazetaesportiva.com/feed/", source: "Gazeta Esportiva" },
+    { url: "https://www.lance.com.br/rss", source: "Lance!" },
+    { url: "https://maquinadoesporte.com.br/feed/", source: "Máquina do Esporte" },
   ],
   entretenimento: [
+    { url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Entretenimento" },
     { url: "https://g1.globo.com/rss/g1/pop-arte/", source: "G1" },
     { url: "https://feeds.folha.uol.com.br/ilustrada/rss091.xml", source: "Folha" },
-    { url: "https://rss.uol.com.br/feed/entretenimento.xml", source: "UOL" },
+    { url: "https://www.omelete.com.br/feed/", source: "Omelete" },
+    { url: "https://rollingstone.com.br/rss", source: "Rolling Stone" },
+    { url: "https://catracalivre.com.br/feed/", source: "Catraca Livre" },
+    { url: "https://www.adorocinema.com/rss/noticias.xml", source: "AdoroCinema" },
+    { url: "https://www.papelpop.com/feed/", source: "PapelPop" },
   ],
+  games: [
+    { url: "https://news.google.com/rss/search?q=games&hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Games" },
+    { url: "https://br.ign.com/feed.xml", source: "IGN Brasil" },
+    { url: "https://www.theenemy.com.br/feed", source: "The Enemy" },
+    { url: "https://gamespot.com.br/feed/", source: "GameSpot BR" },
+    { url: "https://meups.com.br/feed/", source: "MeuPlayStation" },
+    { url: "https://www.voxel.com.br/rss", source: "Voxel" },
+    { url: "https://www.eurogamer.pt/feed", source: "Eurogamer PT" },
+  ],
+  saude: [
+    { url: "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=pt-BR&gl=BR&ceid=BR:pt-419", source: "Google News Saúde" },
+    { url: "https://g1.globo.com/rss/g1/bemestar/", source: "G1 Bem Estar" },
+    { url: "https://saude.abril.com.br/feed/", source: "Veja Saúde" },
+    { url: "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml", source: "Agência Brasil Saude" },
+    { url: "https://pmsaude.com.br/feed/", source: "Portal Minha Saúde" },
+    { url: "https://drauziovarella.uol.com.br/feed/", source: "Drauzio Varella" },
+  ]
 };
 
-// --- Funções Auxiliares ---
+// --- Funções Auxiliares (Limpadores e Parsers) ---
 
 function cleanText(text: string): string {
   if (!text) return "";
@@ -100,7 +152,6 @@ function parseRSSXML(xml: string, source: string, section?: string): RSSItem[] {
     let link = content.match(/<link[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/link>/i)?.[1] || 
                content.match(/href=["']([^"']+)["']/i)?.[1] || "";
     
-    // Limpa trackers de URL (comum em RSS da Folha/UOL)
     link = link.split('?')[0].trim();
 
     let description = cleanText(content.match(/<(description|summary)[^>]*>([\s\S]*?)<\/\1>/i)?.[2] || "");
@@ -119,7 +170,7 @@ function parseRSSXML(xml: string, source: string, section?: string): RSSItem[] {
         title,
         link,
         description,
-        pubDate: new Date(pubDateStr).toISOString(), // Normaliza a data
+        pubDate: new Date(pubDateStr).toISOString(),
         source,
         section,
         imageUrl: imageUrl?.startsWith("http") ? imageUrl : undefined
@@ -170,33 +221,30 @@ async function fetchCategoryFeeds(category: keyof typeof RSS_FEEDS): Promise<RSS
   const seen = new Set();
   return allItems
     .filter(item => {
-      // Deduplicação por slug do link (ignora diferenças sutis de protocolo ou barra final)
       const key = item.link.replace(/^https?:\/\//, '').replace(/\/$/, '');
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     })
     .sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime())
-    .slice(0, 20); // Aumentado para 20 itens por categoria
+    .slice(0, 40); 
 }
 
 // --- Route Handler Principal ---
 
 export async function GET() {
   try {
-    // Busca todas as categorias em paralelo
     const categoriesKeys = Object.keys(RSS_FEEDS) as Array<keyof typeof RSS_FEEDS>;
     const results = await Promise.all(categoriesKeys.map(cat => fetchCategoryFeeds(cat)));
 
-    // Mapeia os resultados para o formato da interface RSSFeed
     const feedMap: any = {};
     categoriesKeys.forEach((key, index) => {
       feedMap[key] = results[index];
     });
 
     const feedData: RSSFeed = {
-      title: "Portal de Notícias",
-      description: "Agregador RSS em Tempo Real",
+      title: "Portal de Notícias Global",
+      description: "Agregador de Notícias Multi-fontes",
       link: "/",
       items: feedMap.geral,
       categories: {
@@ -206,6 +254,8 @@ export async function GET() {
         tecnologia: feedMap.tecnologia,
         esportes: feedMap.esportes,
         entretenimento: feedMap.entretenimento,
+        games: feedMap.games,
+        saude: feedMap.saude,
       },
       lastBuildDate: new Date().toISOString(),
     };
@@ -213,8 +263,7 @@ export async function GET() {
     return NextResponse.json(feedData, {
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        // Cache compartilhado de 2 minutos, permite servir cache "velho" por mais 30s enquanto valida
-        "Cache-Control": `s-maxage=${REVALIDATE_TIME}, stale-while-revalidate=30`
+        "Cache-Control": `s-maxage=${REVALIDATE_TIME}, stale-while-revalidate=60`
       },
     });
   } catch (error) {
