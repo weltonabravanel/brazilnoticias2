@@ -32,7 +32,7 @@ export function Header({ lastUpdate, isLoading, onRefresh }: HeaderProps) {
           <div className="flex items-center gap-3">
             <Newspaper className="h-8 w-8" />
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">PORTAL RSS</h1>
+              <h1 className="text-2xl font-bold tracking-tight">GOOGLE RSS</h1>
               <p className="text-xs text-primary-foreground/80">
                 Notícias em tempo real
               </p>
